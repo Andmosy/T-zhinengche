@@ -1,0 +1,14 @@
+# Keil / 智能车工程
+*.uvgui.*
+*.uvoptx
+Objects/
+Listings/
+
+# C++ 编译临时文件
+*.o
+*.exe
+*.out
+
+# 日志、临时文件
+*.log
+build/
