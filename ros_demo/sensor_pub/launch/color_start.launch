@@ -1,0 +1,9 @@
+<launch>
+    <!-- 全局参数：发布间隔，改成1.5就是1.5秒发一次，不用编译！ -->
+    <param name="pub_interval" value="1.5"/>
+
+    <!-- 发布节点 -->
+    <node pkg="sensor_pub" type="color_pub" name="color_publisher_node" output="screen"/>
+    <!-- 订阅节点 -->
+    <node pkg="sensor_pub" type="color_sub" name="color_subscriber_node" output="screen"/>
+</launch>
