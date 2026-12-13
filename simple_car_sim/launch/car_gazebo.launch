@@ -1,0 +1,15 @@
+<launch>
+  <!-- 启动空世界 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch"/>
+
+  <!-- 加载xacro模型 -->
+  <param name="robot_description" command="$(find xacro)/xacro --inorder '$(find simple_car_sim)/urdf/car.xacro'" />
+
+  <!-- spawn 抬高一点！先给z=0.05，避开地面穿模，和轮子半径一致 -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" args="-urdf -model simple_car -param robot_description -x 0 -y 0 -z 0.05"/>
+
+  <!-- 控制器管理 -->
+  <node name="controller_manager" pkg="controller_manager" type="controller_manager" respawn="true"/>
+  <rosparam file="$(find simple_car_sim)/config/diff_drive.yaml" command="load"/>
+  <node pkg="controller_manager" type="spawner" name="spawn_controllers" args="joint_state_controller diff_drive_controller"/>
+</launch>
