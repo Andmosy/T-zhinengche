@@ -1,0 +1,17 @@
+diff_drive_controller:
+  type: diff_drive_controller/DiffDriveController
+  left_wheel: ['left_wheel_joint']
+  right_wheel: ['right_wheel_joint']
+  wheel_radius: 0.05
+  wheel_separation: 0.20
+  publish_rate: 50
+  pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+  twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+  publish_cmd: false
+  enable_odom: true
+  odom_frame_id: odom
+  base_frame_id: base_link
+
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 50

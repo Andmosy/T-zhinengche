@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="simple_car">
+    <!-- 底盘 base_link -->
+    <link name="base_link">
+        <visual>
+            <geometry><box size="0.4 0.25 0.1"/></geometry>
+            <origin xyz="0 0 0.05"/>
+            <material name="blue"><color rgba="0.2 0.3 0.8 1"/></material>
+        </visual>
+        <collision>
+            <geometry><box size="0.4 0.25 0.1"/></geometry>
+            <origin xyz="0 0 0.05"/>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0.05"/>
+            <mass value="1.0"/>
+            <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/>
+        </inertial>
+    </link>
+
+    <!-- 左轮 -->
+    <link name="left_wheel">
+        <visual>
+            <geometry><cylinder radius="0.05" length="0.04"/></geometry>
+            <origin rpy="1.5708 0 0"/>
+            <material name="black"><color rgba="0.2 0.2 0.2 1"/></material>
+        </visual>
+        <collision>
+            <geometry><cylinder radius="0.05" length="0.04"/></geometry>
+            <origin rpy="1.5708 0 0"/>
+        </collision>
+        <inertial>
+            <mass value="0.05"/>
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+        </inertial>
+    </link>
+    <joint name="left_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="left_wheel"/>
+        <origin xyz="-0.2 0.14 -0.05"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <!-- 右轮 -->
+    <link name="right_wheel">
+        <visual>
+            <geometry><cylinder radius="0.05" length="0.04"/></geometry>
+            <origin rpy="1.5708 0 0"/>
+            <material name="black"><color rgba="0.2 0.2 0.2 1"/></material>
+        </visual>
+        <collision>
+            <geometry><cylinder radius="0.05" length="0.04"/></geometry>
+            <origin rpy="1.5708 0 0"/>
+        </collision>
+        <inertial>
+            <mass value="0.05"/>
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+        </inertial>
+    </link>
+    <joint name="right_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="right_wheel"/>
+        <origin xyz="-0.2 -0.14 -0.05"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <!-- Gazebo差速驱动插件，核心！接收/cmd_vel控制轮子 -->
+    <gazebo>
+        <plugin name="diff_drive_controller" filename="libgazebo_ros_diff_drive.so">
+            <rosDebugLevel>1</rosDebugLevel>
+            <leftJoint>left_wheel_joint</leftJoint>
+            <rightJoint>right_wheel_joint</rightJoint>
+            <wheelSeparation>0.28</wheelSeparation>
+            <wheelDiameter>0.1</wheelDiameter>
+            <wheelAccel>0.0</wheelAccel>
+            <wheelTorque>5.0</wheelTorque>
+            <publishOdom>true</publishOdom>
+            <odomTopic>odom</odomTopic>
+            <odomFrame>odom</odomFrame>
+            <baseFrame>base_link</baseFrame>
+            <cmdVelTopic>cmd_vel</cmdVelTopic>
+        </plugin>
+    </gazebo>
+</robot>
