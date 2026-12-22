@@ -1,0 +1,19 @@
+# catkin build artefacts
+build/
+devel/
+install/
+logs/
+.catkin_workspace
+
+# python / editor noise
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+*.swp
+*~
+
+# runtime scratch
+*.log
+*.xwd
+.DS_Store

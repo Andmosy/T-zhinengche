@@ -1,0 +1,26 @@
+<launch>
+  <!-- Task 1: autonomous drawing of two letter-T trajectories with TurtleBot3. -->
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="record" default="true"/>
+  <arg name="run_name" default="task1"/>
+
+  <include file="$(find exam_bot)/launch/sim_bringup.launch">
+    <arg name="world" value="$(find exam_bot)/worlds/task1.world"/>
+    <arg name="x" value="0.0"/>
+    <arg name="y" value="0.0"/>
+    <arg name="z" value="0.0"/>
+    <!-- Face +y, so the stem of the first T is drawn while driving forward. -->
+    <arg name="yaw" value="1.5707963267948966"/>
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <node pkg="exam_bot" type="trajectory_control.py" name="trajectory_control" output="screen">
+    <rosparam command="load" file="$(find exam_bot)/config/trajectory.yaml"/>
+    <param name="run_name" value="$(arg run_name)"/>
+    <param name="record" value="$(arg record)"/>
+  </node>
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find exam_bot)/rviz/task1.rviz" output="screen"/>
+</launch>

@@ -1,0 +1,20 @@
+# Closed-loop waypoint controller for the two-T trajectory (Task 1).
+max_linear: 0.22          # m/s   (TurtleBot3 Burger safe maximum)
+max_angular: 1.5          # rad/s (in-place turns)
+min_angular: 0.08         # rad/s (overcome wheel stiction near the target heading)
+max_angular_steer: 0.5    # rad/s (heading correction while driving forward)
+kp_linear: 2.0            # 1/s   (v = kp_linear * distance)
+kp_angular: 2.5           # 1/s   (proportional yaw controller)
+kp_heading: 0.7           # 1/s   (lateral heading correction while driving; kept low -
+                          #        the wheel velocity loop has ~0.2 s lag, a high gain
+                          #        produces an oscillating "leaf" shaped track)
+min_linear: 0.02          # m/s
+align_threshold: 0.22     # rad   (bigger heading error -> rotate in place first)
+position_tolerance: 0.008 # m     (waypoint acceptance radius)
+heading_tolerance: 0.006  # rad
+settle_time: 0.25         # s     (hold zero after every manoeuvre)
+hold_after_finish: 2.0    # s     (publish zero velocity after the last waypoint)
+control_rate: 20.0        # Hz
+odom_timeout: 5.0         # s
+run_name: task1
+record: true

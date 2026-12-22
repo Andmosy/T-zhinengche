@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="exam_grid_ground">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>60 60</size>
+          </plane>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>60 60</size>
+          </plane>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://exam_grid_ground/materials/scripts/grid_ground.material</uri>
+            <name>ExamBot/GridGround</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
